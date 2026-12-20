@@ -116,6 +116,13 @@
   .letter p:last-child{margin-bottom:0;}
   .letter .sign{font-style:italic;color:var(--brown);}
   .letter[hidden]{display:none;}
+  .betonsatz{margin:16px 0;}
+  .betonung{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;font-size:1.25rem;font-family:'Lora','Georgia',serif;}
+  .wort{font:inherit;color:var(--brown);background:var(--warm);border:1px solid var(--line);border-radius:8px;padding:3px 11px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;}
+  .wort:hover{border-color:var(--gold-light);}
+  .wort.is-on{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:700;}
+  .satzrest{font-size:1.25rem;color:var(--brown);align-self:baseline;}
+  .deutung{margin:12px 0 0;min-height:1.5em;font-size:1rem;color:var(--text);}
 </style>
 </head>
 <body>
@@ -151,6 +158,37 @@
       <p style="margin:0 0 6px;">2. Jede und jeder schreibt <strong>zuerst unabhängig</strong> die eigenen Gedanken auf – ungeschönt, ungeprüft, ohne auf die anderen zu schielen.</p>
       <p style="margin:0 0 6px;">3. <strong>Erst danach</strong> legen wir die Beiträge nebeneinander und diskutieren: Wo haben wir dasselbe gelesen? Wo etwas völlig anderes?</p>
       <p style="margin:10px 0 0;" class="muted">Weil fünf Leser nie dasselbe Buch lesen – auch wenn auf allen dasselbe steht.</p>
+    </div>
+
+    <div class="lang">Lies dasselbe anders</div>
+    <div class="card">
+      <h3>Wie Betonung den Sinn verschiebt</h3>
+      <p>Ein Gedanke, der an unserem Tisch entstand: <strong>Geschriebenes hat keine Stimme.</strong> Beim Sprechen trägt der Ton die halbe Bedeutung – beim Lesen aber legen wir die Betonung selbst hinein, oft ohne es zu merken. So kann derselbe Satz ganz verschieden ankommen. Tippe ein Wort an und sieh, wie sich der Sinn verschiebt:</p>
+
+      <div class="betonsatz">
+        <div class="betonung" role="group" aria-label="Betontes Wort wählen – Satz 1">
+          <button type="button" class="wort" aria-pressed="false" data-d="In welcher Weise? Bitte erklär es mir genauer." onclick="betonen(this)">Wie</button>
+          <button type="button" class="wort" aria-pressed="false" data-d="Ist das dein Ernst? Meinst du das wirklich so?" onclick="betonen(this)">meinst</button>
+          <button type="button" class="wort" aria-pressed="false" data-d="Und wie siehst ausgerechnet du das? – hier klingt ein leiser Vorwurf mit." onclick="betonen(this)">du</button>
+          <button type="button" class="wort" aria-pressed="false" data-d="Worauf genau beziehst du dich – auf welche Sache?" onclick="betonen(this)">das</button>
+          <span class="satzrest">?</span>
+        </div>
+        <p class="deutung muted" aria-live="polite">Tippe ein Wort an – vier fettgedruckte Wörter, vier verschiedene Fragen. Auf dem Zettel steht jedes Mal dasselbe.</p>
+      </div>
+
+      <div class="betonsatz">
+        <div class="betonung" role="group" aria-label="Betontes Wort wählen – Satz 2">
+          <button type="button" class="wort" aria-pressed="false" data-d="… aber jemand anderes hat es gesagt." onclick="betonen(this)">Ich</button>
+          <button type="button" class="wort" aria-pressed="false" data-d="Entschiedenes Dementi: Nein, wirklich nicht!" onclick="betonen(this)">habe</button>
+          <button type="button" class="wort" aria-pressed="false" data-d="Etwas habe ich gesagt – aber nicht das." onclick="betonen(this)">das</button>
+          <button type="button" class="wort" aria-pressed="false" data-d="Die reine Verneinung – schlicht ein Nein." onclick="betonen(this)">nicht</button>
+          <button type="button" class="wort" aria-pressed="false" data-d="Gesagt nicht … gedacht, geschrieben oder angedeutet vielleicht schon." onclick="betonen(this)">gesagt</button>
+          <span class="satzrest">.</span>
+        </div>
+        <p class="deutung muted" aria-live="polite">Derselbe Satz, fünf Betonungen – und er kann fast ins Gegenteil kippen, ganz ohne böse Absicht.</p>
+      </div>
+
+      <p class="muted" style="margin-top:14px;">Genau darum geht es auch in FOREVERYWHERE und <em>Interpretability</em>: Bedeutung entsteht nicht nur im Text, sondern <strong>zwischen</strong> Text und Leser. Beim Sprechen trägt die Stimme den Ton – beim Lesen leihen wir ihm unseren eigenen.</p>
     </div>
 
     <div class="lang">Aktuelle Lektüre</div>
@@ -213,6 +251,14 @@
       document.querySelectorAll('.letter[data-lang]').forEach(function(el){ el.hidden = (el.getAttribute('data-lang') !== code); });
       document.querySelectorAll('.langtab').forEach(function(b){ b.classList.remove('is-active'); });
       if(btn){ btn.classList.add('is-active'); }
+    }
+    function betonen(btn){
+      var box = btn.closest('.betonsatz');
+      if(!box) return;
+      box.querySelectorAll('.wort').forEach(function(w){ w.classList.remove('is-on'); w.setAttribute('aria-pressed','false'); });
+      btn.classList.add('is-on'); btn.setAttribute('aria-pressed','true');
+      var d = box.querySelector('.deutung');
+      if(d){ d.classList.remove('muted'); d.textContent = '„' + btn.textContent + '" betont: ' + btn.getAttribute('data-d'); }
     }
     </script>
 
