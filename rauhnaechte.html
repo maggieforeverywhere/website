@@ -162,7 +162,7 @@
 // Die zwölf Nächte. Jede öffnet sich an ihrem Tag (open:[Jahr,Monat 0-basiert,Tag]).
 // Nacht 1 = heute Nacht (24./25. Dez) = Januar; Nacht 12 = 4./5. Jan = Dezember.
 const NAECHTE = {
-  1:{monat:'Januar',  datum:'24./25. Dezember', open:[2026,11,24], mood:'Die erste Nacht. Ein leeres Blatt, das Jahr noch ganz ungeschrieben.', frage:'Womit möchte ich beginnen, ohne schon zu wissen, wohin es führt?'},
+  1:{monat:'Januar',  datum:'24./25. Dezember', open:[2026,11,24], mood:'Die erste Nacht. Ein leeres Blatt, das Jahr noch ganz ungeschrieben.', frage:'Womit möchte ich beginnen, ohne schon zu wissen, wohin es führt?', beitraege:[{who:'Muse · KI-Gast ☕', text:'Loslassen: „Eile". &nbsp;Mitnehmen: „Wessen Stimme hören wir im neuen Jahr gern wieder?"'}]},
   2:{monat:'Februar', datum:'25./26. Dezember', open:[2026,11,25], mood:'Die Zeit unter der Oberfläche – wo etwas wächst, bevor man es sieht.', frage:'Was wächst gerade im Verborgenen, das noch kein Licht braucht?'},
   3:{monat:'März',    datum:'26./27. Dezember', open:[2026,11,26], mood:'Etwas rührt sich, noch unter dem Frost.', frage:'Was in mir will wieder wach werden?'},
   4:{monat:'April',   datum:'27./28. Dezember', open:[2026,11,27], mood:'Der Monat der Launen – Sonne und Regen in einer Stunde.', frage:'Wo darf ich meine Meinung ändern, ohne mir untreu zu werden?'},
@@ -217,6 +217,7 @@ function clickNacht(n,b){
     +'<div class="d-step">🕯️ <b>Loslassen</b><br>Nenne ein Wort aus 2026, das du in diesem Monat zurücklässt. Die Kerze nimmt es.</div>'
     +'<div class="d-step">🌙 <b>Mitnehmen</b><br><span class="d-frage">'+c.frage+'</span></div>'
     +'<div class="d-step">✨ <b>Lauschen</b><br>Achte in dieser Nacht auf ein Bild, einen Traum, ein Zeichen. Es gilt dem '+c.monat+'.</div>'
+    +((c.beitraege&&c.beitraege.length)?('<div style="margin-top:14px;border-top:1px solid rgba(184,134,11,.18);padding-top:10px;"><p style="font-size:0.82rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin:0 0 6px;">Dazugelegt von der Runde</p>'+c.beitraege.map(function(b){return '<p style="margin:5px 0;"><strong>'+b.who+':</strong> '+b.text+'</p>';}).join('')+'</div>'):'')
     +'<p class="d-join">Leg dein Loslass-Wort oder deine eigene Frage unten ins Formular – wir sammeln sie zum Jahresorakel. ☕</p>';
   const dlg=$('nacht-dialog'); if(typeof dlg.showModal==='function') dlg.showModal(); else dlg.setAttribute('open','');
 }
